@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imagem com música</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; }
+  img { width: 100%; height: 100%; object-fit: contain; display: block; cursor: pointer; }
+  button {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    padding: 12px 22px; border: 0; border-radius: 999px;
+    background: #fff; color: #000; font: 16px system-ui, sans-serif; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+  <!-- Troque pelo nome da sua imagem -->
+  <img id="imagem" src="foto/4a7cae857b9f91cd0467c12a80f04f71.jpeg" alt="Imagem principal">
+
+  <!-- Troque pelo nome da sua música -->
+  <audio id="musica" src="music/videoplayback.mp3" loop></audio>
+
+  <button id="botao">Tocar música</button>
+
+  <script>
+    const musica = document.getElementById('musica');
+    const botao = document.getElementById('botao');
+
+    function atualizar() {
+      botao.textContent = musica.paused ? 'Tocar música' : 'Pausar música';
+    }
+    function alternar() {
+      if (musica.paused) {
+        musica.play().catch(() => botao.textContent = 'Não achei o arquivo musica.mp3');
+      } else {
+        musica.pause();
+      }
+    }
+
+    botao.addEventListener('click', alternar);
+    document.getElementById('imagem').addEventListener('click', alternar);
+    musica.addEventListener('play', atualizar);
+    musica.addEventListener('pause', atualizar);
+
+    // Tenta tocar sozinha; a maioria dos navegadores exige um clique antes
+    musica.play().catch(() => {});
+  </script>
+</body>
+</html>
